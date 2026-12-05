@@ -121,11 +121,10 @@ class AccountManager:
             - Invokes `save_data` to write the updated lists to disk.
         """
         if unique_key_update:
-            account_keys = list(account.keys())
-            old_unique_keys = (account[account_keys[0]], account[account_keys[1]])
+            old_unique_keys = (account["service_name"], account["username"])
             self.unique_keys.discard(old_unique_keys)
             account[key] = new_data
-            new_unique_keys = (account[account_keys[0]], account[account_keys[1]])
+            new_unique_keys = (account["service_name"], account["username"])
             self.unique_keys.add(new_unique_keys)
         else:
             account[key] = new_data

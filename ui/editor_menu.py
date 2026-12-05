@@ -29,9 +29,6 @@ class AccountEditorMenu(BaseMenu):
     """
     def __init__(self, account: dict, manager):
         self.account = account
-        # Store account keys dynamically to avoid hardcoding string keys in methods.
-        # This ensures the code remains flexible if dictionary key names change later.
-        self.account_keys = list(self.account.keys())
         self.manager = manager
         self.title = "EDIT ACCOUNTS"
         self.options = ("Edit service name", "Edit username", "Edit password", "Back to previous menu")
@@ -78,10 +75,10 @@ class AccountEditorMenu(BaseMenu):
                                (used when changing 'service_name' and 'username' to maintain uniqueness).
         """
         new_value = self.get_validated_string(prompt, errors, validator=self.manager.length_validation)
-        if key == self.account_keys[0]:
-            has_duplicated = self.manager.check_key((new_value, self.account[self.account_keys[1]]))
-        elif key == self.account_keys[1]:
-            has_duplicated = self.manager.check_key((self.account[self.account_keys[0]], new_value))
+        if key == "service_name":
+            has_duplicated = self.manager.check_key((new_value, self.account["username"]))
+        elif key == "username":
+            has_duplicated = self.manager.check_key((self.account["service_name"], new_value))
         else:
             has_duplicated = False  # password change doesn't need duplication check
 
@@ -110,21 +107,21 @@ class AccountEditorMenu(BaseMenu):
                                         (self.errors["empty_service_field"],
                                         self.errors["too_long_service_name"]),
                                         self.success["service_updated"],
-                                        key=self.account_keys[0])
+                                        key="service_name")
 
             elif choice == 2:
                 self._edit_account_data(self.prompts["new_username"],
                                         (self.errors["empty_username_field"],
                                         self.errors["too_long_username"]),
                                         self.success["username_updated"],
-                                        key=self.account_keys[1])
+                                        key="username")
 
             elif choice == 3:
                 self._edit_account_data(self.prompts["new_password"],
                                         (self.errors["empty_password_field"],
                                         self.errors["too_long_password"]),
                                         self.success["password_updated"],
-                                        key=self.account_keys[2],
+                                        key="password",
                                         unique_key_update=False)
             else:
                 break

@@ -109,8 +109,7 @@ class BaseMenu(ABC):
             """
         print("=" * 46)
         for row, account in enumerate(accounts, start=1):
-            name, username, password = account.values()
-            content = f"{row}.{name}    {username}"
+            content = f"{row}.{account["service_name"]}    {account["username"]}"
             print(f"{content:<45}|")
         print("=" * 46)
 
