@@ -1,80 +1,73 @@
 # Bashkuch (بشکوچ)
 
-> **Bashkuch** is an enterprise-grade, secure, and strictly object-oriented password management system executed via a command-line interface. Inspired by the ancient Persian mythological guardian of treasures, this system is engineered to secure your digital assets through robust encryption and a decoupled architectural design.
+Bashkuch is a local command-line password manager written in Python. It allows users to create, manage, search, and store account credentials using encrypted local storage.
 
----
+The project is inspired by the ancient Persian mythological guardian of treasures.
 
-## 🏛️ Core Architecture & Design Principles
+## Core Architecture & Design
 
-Unlike basic scripts, Bashkuch is built upon solid software engineering principles designed for stability and scalability:
-*   **Separation of Concerns:** Distinct isolation between the presentation layer (`menus`) and the underlying business logic (`account_manager`).
-*   **Data Integrity & Constraints:** Dynamic caching and tracking of composite unique keys to eliminate record duplication and prevent state conflicts.
-*   **State Persistence:** Automated and atomic state-saving mechanisms managing active and soft-deleted records.
+Bashkuch follows a modular, layered design with a focus on separation of concerns.
 
----
+- **Separation of Concerns:** The user interface, business logic, and data storage responsibilities are organized into separate modules.
+- **Account Management:** Active and deleted accounts are managed separately, with unique key tracking to prevent duplicate service and username combinations.
+- **Data Persistence:** Account data is stored locally in JSON format and encrypted before being written to disk.
 
-## 🚀 Key Capabilities
+## Key Features
 
-*   **Cryptographic Security:** End-to-end local data encryption powered by `cryptography.fernet` symmetric keys.
-*   **Lifecycle Management:** Comprehensive and validated operations (Create, Read, Update, Delete) for sensitive credentials.
-*   **Resilience (Recycle Bin):** A dedicated soft-delete infrastructure allowing complete restoration of deleted data points.
-*   **Rule-Based Generator:** Enforced password generation through dynamic character-type validation loops.
-*   **System Integration:** Secure and automated interaction with the system clipboard for seamless credential deployment.
+- **Local Data Encryption:** Uses Fernet symmetric encryption from the `cryptography` library to encrypt stored account information.
+- **Account Management:** Create, search, edit, delete, and restore saved accounts.
+- **Recycle Bin:** Soft-deleted accounts can be restored or permanently deleted.
+- **Password Generator:** Generates random passwords using uppercase letters, lowercase letters, digits, and punctuation.
+- **Clipboard Integration:** Copies generated passwords to the system clipboard using `pyperclip`.
 
----
+## Technical Requirements
 
-## 🛠️ Technical Specifications & Dependencies
+| Dependency | Purpose |
+|---|---|
+| Python 3.9+ | Runtime environment |
+| cryptography | Data encryption |
+| pyperclip | Clipboard integration |
 
-| Dependency | Version | Purpose |
-| :--- | :--- | :--- |
-| **Python** | `3.8+` | Core Runtime Environment |
-| **cryptography** | `46.0.7` | Symmetric Fernet Encryption Standard |
-| **pyperclip** | `1.11.0` | Clipboard Integration & Cross-Platform Interoperability |
-| **cffi** | `2.0.0` | Foreign Function Interface for C-core tasks |
-| **pycparser** | `3.0` | C parser support for cryptographic backends |
+## Installation & Execution
 
----
+### 1. Clone the repository
 
-## ⚙️ Deployment & Execution Guide
-
-Follow these steps to deploy and execute the Bashkuch architecture in an isolated local environment:
-
-### 1. Clone the Architecture
 ```bash
-git clone https://github.com/muhammad0020/Bashkuch.git
+git clone https://github.com/MuhammadHoseinYeganeh/Bashkuch.git
 cd Bashkuch
 ```
 
-### 2. Environment Isolation
-Initialize and activate an isolated virtual environment to prevent dependency drift:
-*   **Windows:**
-```cmd
-    python -m venv venv
-    venv\Scripts\activate
-```
-*   **Linux / macOS:**
+### 2. Create and activate a virtual environment
+
+**Windows:**
+
 ```bash
-    python3 -m venv venv
-    source venv/bin/activate
+python -m venv venv
+venv\Scripts\activate
 ```
 
-### 3. Dependency Installation
-Install the exact, verified product dependencies from the manifest:
+**Linux / macOS:**
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. System Launch
-Execute the primary interface to start the application:
+### 4. Run the application
+
 ```bash
 python app.py
 ```
 
----
+## Roadmap
 
-## 🗺️ Product Roadmap
-
-* [ ] Migration to a cross-platform graphical user interface (GUI).
-* [ ] Implementation of secure, zero-knowledge cloud synchronization.
-* [ ] Integration of advanced automated password strength and vulnerability audits.
-* [ ] Refactor the password generation subsystem to leverage the `secrets` module for true cryptographic entropy.
+- [ ] Develop a cross-platform desktop GUI.
+- [ ] Improve local storage reliability and data recovery.
+- [ ] Introduce password strength analysis.
+- [ ] Explore a master-password-based key management system.
